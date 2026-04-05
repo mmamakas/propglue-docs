@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Start Guide - PropGlue Documentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.html" media="none" onload="this.media='all'">
+  <style>
+    /* Include same CSS as index.html for consistency */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #002D72;
+      --primary-light: #003A8C;
+      --accent: #FF5910;
+      --bg: #FFFFFF;
+      --bg-secondary: #F8FAFC;
+      --sidebar-bg: #F1F5F9;
+      --text: #1E293B;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --code-bg: #1E293B;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+    }
+    body { font-family: 'Inter', sans-serif; line-height: 1.6; color: var(--text); background: var(--bg); }
+    code, pre { font-family: 'Fira Code', monospace; }
+    header { position: fixed; top: 0; left: 0; right: 0; height: 64px; background: white; border-bottom: 1px solid var(--border); z-index: 1000; display: flex; align-items: center; padding: 0 24px; }
+    .logo { font-size: 20px; font-weight: 800; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .logo-icon { background: var(--accent); color: white; width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .header-right { margin-left: auto; display: flex; gap: 16px; align-items: center; }
+    .header-link { color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+    .header-link:hover { color: var(--accent); }
+    .container { display: flex; margin-top: 64px; min-height: calc(100vh - 64px); }
+    .sidebar { width: 280px; background: var(--sidebar-bg); border-right: 1px solid var(--border); padding: 24px; position: fixed; top: 64px; bottom: 0; overflow-y: auto; }
+    .sidebar-section { margin-bottom: 32px; }
+    .sidebar-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 12px; }
+    .sidebar-nav { list-style: none; }
+    .sidebar-nav li { margin-bottom: 4px; }
+    .sidebar-nav a { display: block; padding: 8px 12px; border-radius: 6px; text-decoration: none; color: var(--text); font-size: 14px; font-weight: 500; transition: all 0.2s; }
+    .sidebar-nav a:hover { background: white; color: var(--accent); }
+    .sidebar-nav a.active { background: var(--primary); color: white; }
+    .content { margin-left: 280px; flex: 1; padding: 48px; max-width: 900px; }
+    h1 { font-size: 42px; font-weight: 800; color: var(--primary); margin-bottom: 16px; line-height: 1.2; }
+    h2 { font-size: 32px; font-weight: 700; color: var(--primary); margin: 48px 0 20px; padding-bottom: 12px; border-bottom: 2px solid var(--border); }
+    h3 { font-size: 24px; font-weight: 600; color: var(--primary); margin: 32px 0 16px; }
+    h4 { font-size: 18px; font-weight: 600; color: var(--primary); margin: 24px 0 12px; }
+    p { margin-bottom: 16px; color: var(--text); line-height: 1.7; }
+    .lead { font-size: 18px; color: var(--text-muted); margin-bottom: 32px; }
+    pre { background: var(--code-bg); color: #E2E8F0; padding: 20px; border-radius: 8px; overflow-x: auto; margin: 24px 0; font-size: 14px; line-height: 1.6; }
+    code { background: var(--code-bg); color: #E2E8F0; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+    pre code { background: none; padding: 0; }
+    ul, ol { margin: 16px 0 16px 24px; }
+    li { margin-bottom: 8px; color: var(--text); }
+    .card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin: 24px 0; }
+    .card h4 { margin-top: 0; }
+    .alert { padding: 16px 20px; border-radius: 8px; margin: 24px 0; border-left: 4px solid; }
+    .alert-info { background: #EFF6FF; border-color: #3B82F6; color: #1E40AF; }
+    .alert-success { background: #F0FDF4; border-color: var(--success); color: #166534; }
+    .alert-warning { background: #FFFBEB; border-color: var(--warning); color: #92400E; }
+    .step { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 24px; margin: 24px 0; position: relative; }
+    .step-number { position: absolute; top: -16px; left: 24px; background: var(--accent); color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; }
+    .step h3 { margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">
+      <span class="logo-icon">📚</span>
+      <span>PropGlue Docs</span>
+    </a>
+    <div class="header-right">
+      <a href="https://propglue-website.pages.dev" class="header-link">Marketing Site</a>
+      <a href="https://app.propglue.com" class="header-link">Login</a>
+      <a href="https://github.com/mmamakas/propglue" class="header-link">GitHub</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Getting Started</div>
+        <ul class="sidebar-nav">
+          <li><a href="index.html">Introduction</a></li>
+          <li><a href="quickstart.html" class="active">Quick Start</a></li>
+          <li><a href="installation.html">Installation</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">User Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="buildings.html">Managing Buildings</a></li>
+          <li><a href="documents.html">Document Management</a></li>
+          <li><a href="permits.html">Permits & Violations</a></li>
+          <li><a href="contractors.html">Contractor Management</a></li>
+          <li><a href="equipment.html">Equipment Tracking</a></li>
+          <li><a href="projects.html">Capital Projects</a></li>
+          <li><a href="vault.html">Secure Vault</a></li>
+          <li><a href="photos.html">Photo Documentation</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="content">
+      <h1>Quick Start Guide</h1>
+      <p class="lead">
+        Get up and running with PropGlue in 5 minutes. This guide will walk you through creating your account, 
+        adding your first building, and uploading documents.
+      </p>
+
+      <div class="alert alert-info">
+        <strong>⏱️ Estimated Time:</strong> 5-10 minutes
+      </div>
+
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Create Your Account</h3>
+        <p>Start by creating your PropGlue account:</p>
+        <ol>
+          <li>Go to <a href="https://app.propglue.com/register">app.propglue.com/register</a></li>
+          <li>Enter your email address</li>
+          <li>Create a strong password (12+ characters)</li>
+          <li>Enter your organization name (your property management company)</li>
+          <li>Click <strong>Create Account</strong></li>
+        </ol>
+        
+        <div class="alert alert-success">
+          ✅ You'll receive a confirmation email. Click the link to verify your account.
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Add Your First Building</h3>
+        <p>Once logged in, add your first property:</p>
+        <ol>
+          <li>Click <strong>Buildings</strong> in the left sidebar</li>
+          <li>Click the <strong>+ New Building</strong> button</li>
+          <li>Fill in the building details:
+            <ul>
+              <li><strong>Name:</strong> 123 Main Street (or your building's address)</li>
+              <li><strong>Address:</strong> Full street address</li>
+              <li><strong>City:</strong> New York</li>
+              <li><strong>Borough:</strong> Manhattan, Brooklyn, Queens, Bronx, or Staten Island</li>
+              <li><strong>ZIP Code:</strong> 5-digit ZIP</li>
+              <li><strong>BIN:</strong> (Optional) NYC Building Identification Number</li>
+              <li><strong>Block & Lot:</strong> (Optional) NYC tax lot information</li>
+            </ul>
+          </li>
+          <li>Click <strong>Save Building</strong></li>
+        </ol>
+
+        <div class="card">
+          <h4>💡 Pro Tip</h4>
+          <p>
+            If you enter a BIN (Building Identification Number), PropGlue will automatically pull 
+            permits and violations from NYC DOB. You can find your BIN on any property tax bill or at 
+            <a href="https://a810-bisweb.nyc.gov/bisweb/bispi00.jsp" target="_blank">NYC DOB BIS</a>.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Upload Your First Document</h3>
+        <p>Store important building documents in PropGlue:</p>
+        <ol>
+          <li>From the building detail page, click the <strong>Documents</strong> tab</li>
+          <li>Click <strong>+ Upload Document</strong></li>
+          <li>Select a category (e.g., "Permits", "Insurance", "Leases")</li>
+          <li>Choose a subcategory (e.g., "DOB Permits", "Certificate of Insurance")</li>
+          <li>Add a title (e.g., "Building Permit - Roof Repair 2026")</li>
+          <li>Add a description (optional)</li>
+          <li>Click <strong>Choose File</strong> and select your document</li>
+          <li>Click <strong>Upload</strong></li>
+        </ol>
+
+        <div class="alert alert-info">
+          <strong>📁 Supported File Types:</strong> PDF, Word, Excel, JPEG, PNG, GIF
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">4</div>
+        <h3>Invite Your Team</h3>
+        <p>Add team members to collaborate:</p>
+        <ol>
+          <li>Click your profile icon in the top right</li>
+          <li>Select <strong>Settings</strong></li>
+          <li>Go to the <strong>Team</strong> tab</li>
+          <li>Click <strong>+ Invite User</strong></li>
+          <li>Enter their email address</li>
+          <li>Select a role:
+            <ul>
+              <li><strong>Owner:</strong> Full access (you)</li>
+              <li><strong>Admin:</strong> Full access, can't delete organization</li>
+              <li><strong>Property Manager:</strong> Manage buildings and documents</li>
+              <li><strong>Super:</strong> View-only for specific buildings</li>
+            </ul>
+          </li>
+          <li>Click <strong>Send Invite</strong></li>
+        </ol>
+        
+        <p>They'll receive an email with a link to set up their account.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">5</div>
+        <h3>Enable NYC DOB Integration (Optional)</h3>
+        <p>Automatically pull permits and violations:</p>
+        <ol>
+          <li>Make sure your building has a BIN entered (Step 2)</li>
+          <li>Go to <strong>Settings → Integrations</strong></li>
+          <li>Enable <strong>NYC DOB Integration</strong></li>
+          <li>Click <strong>Sync Now</strong> to pull existing permits and violations</li>
+        </ol>
+
+        <div class="alert alert-warning">
+          <strong>⚠️ Note:</strong> NYC DOB sync happens automatically every 24 hours. 
+          Initial sync may take a few minutes depending on the number of buildings.
+        </div>
+      </div>
+
+      <h2>What's Next?</h2>
+      <p>Now that you're set up, explore these features:</p>
+      
+      <div class="card">
+        <h4>📸 Add Photos</h4>
+        <p>Document building conditions, damage, or progress on projects. Go to <strong>Photos</strong> in the sidebar to upload images.</p>
+      </div>
+
+      <div class="card">
+        <h4>👷 Manage Contractors</h4>
+        <p>Track vendors, verify COIs, and rate their work. Go to <strong>Contractors</strong> to add your first vendor.</p>
+      </div>
+
+      <div class="card">
+        <h4>⚙️ Track Equipment</h4>
+        <p>Maintain HVAC systems, elevators, and other building equipment. Go to <strong>Equipment</strong> to add assets.</p>
+      </div>
+
+      <div class="card">
+        <h4>📊 Start a Project</h4>
+        <p>Plan capital improvements or renovations. Go to <strong>Projects</strong> to create your first project.</p>
+      </div>
+
+      <h2>Need Help?</h2>
+      <p>If you get stuck:</p>
+      <ul>
+        <li>📧 Email: <a href="mailto:mmamakas@greenwiresolutions.com">mmamakas@greenwiresolutions.com</a></li>
+        <li>📞 Phone: (516) 269-8930</li>
+        <li>📚 Check the <a href="faq.html">FAQ</a></li>
+        <li>📖 Browse the <a href="index.html">full documentation</a></li>
+      </ul>
+
+      <div class="alert alert-success">
+        <strong>🎉 Congratulations!</strong> You're all set up. Start adding more buildings and exploring PropGlue's features.
+      </div>
+    </main>
+  </div>
+</body>
+</html>

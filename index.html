@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PropGlue Documentation - User Guide & API Reference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #002D72;
+      --primary-light: #003A8C;
+      --accent: #FF5910;
+      --bg: #FFFFFF;
+      --bg-secondary: #F8FAFC;
+      --sidebar-bg: #F1F5F9;
+      --text: #1E293B;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --code-bg: #1E293B;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    code, pre {
+      font-family: 'Fira Code', monospace;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      background: var(--accent);
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .header-right {
+      margin-left: auto;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .header-link {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .header-link:hover {
+      color: var(--accent);
+    }
+
+    /* Layout */
+    .container {
+      display: flex;
+      margin-top: 64px;
+      min-height: calc(100vh - 64px);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      padding: 24px;
+      position: fixed;
+      top: 64px;
+      bottom: 0;
+      overflow-y: auto;
+    }
+
+    .sidebar-section {
+      margin-bottom: 32px;
+    }
+
+    .sidebar-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .sidebar-nav {
+      list-style: none;
+    }
+
+    .sidebar-nav li {
+      margin-bottom: 4px;
+    }
+
+    .sidebar-nav a {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .sidebar-nav a:hover {
+      background: white;
+      color: var(--accent);
+    }
+
+    .sidebar-nav a.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Content */
+    .content {
+      margin-left: 280px;
+      flex: 1;
+      padding: 48px;
+      max-width: 900px;
+    }
+
+    h1 {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 48px 0 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    h3 {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--primary);
+      margin: 32px 0 16px;
+    }
+
+    h4 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary);
+      margin: 24px 0 12px;
+    }
+
+    p {
+      margin-bottom: 16px;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .lead {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    /* Code blocks */
+    pre {
+      background: var(--code-bg);
+      color: #E2E8F0;
+      padding: 20px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 24px 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    code {
+      background: var(--code-bg);
+      color: #E2E8F0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+    }
+
+    /* Lists */
+    ul, ol {
+      margin: 16px 0 16px 24px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      margin: 24px 0;
+    }
+
+    .card h4 {
+      margin-top: 0;
+    }
+
+    /* Alerts */
+    .alert {
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin: 24px 0;
+      border-left: 4px solid;
+    }
+
+    .alert-info {
+      background: #EFF6FF;
+      border-color: #3B82F6;
+      color: #1E40AF;
+    }
+
+    .alert-success {
+      background: #F0FDF4;
+      border-color: var(--success);
+      color: #166534;
+    }
+
+    .alert-warning {
+      background: #FFFBEB;
+      border-color: var(--warning);
+      color: #92400E;
+    }
+
+    .alert-danger {
+      background: #FEF2F2;
+      border-color: var(--danger);
+      color: #991B1B;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #E84E0E;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-light);
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th {
+      background: var(--sidebar-bg);
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      color: var(--primary);
+      border-bottom: 2px solid var(--border);
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Search */
+    .search-box {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 40px 10px 16px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Quick Links */
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 32px 0;
+    }
+
+    .quick-link {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .quick-link:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .quick-link-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .quick-link h3 {
+      font-size: 18px;
+      margin: 0 0 8px 0;
+    }
+
+    .quick-link p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        display: none;
+      }
+
+      .content {
+        margin-left: 0;
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">
+      <span class="logo-icon">📚</span>
+      <span>PropGlue Docs</span>
+    </a>
+    <div class="header-right">
+      <a href="https://propglue-website.pages.dev" class="header-link">Marketing Site</a>
+      <a href="https://app.propglue.com" class="header-link">Login</a>
+      <a href="https://github.com/mmamakas/propglue" class="header-link">GitHub</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside class="sidebar">
+      <div class="search-box">
+        <input type="text" placeholder="Search docs..." id="search">
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Getting Started</div>
+        <ul class="sidebar-nav">
+          <li><a href="index.html" class="active">Introduction</a></li>
+          <li><a href="quickstart.html">Quick Start</a></li>
+          <li><a href="installation.html">Installation</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">User Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="buildings.html">Managing Buildings</a></li>
+          <li><a href="documents.html">Document Management</a></li>
+          <li><a href="permits.html">Permits & Violations</a></li>
+          <li><a href="contractors.html">Contractor Management</a></li>
+          <li><a href="equipment.html">Equipment Tracking</a></li>
+          <li><a href="projects.html">Capital Projects</a></li>
+          <li><a href="vault.html">Secure Vault</a></li>
+          <li><a href="photos.html">Photo Documentation</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Features</div>
+        <ul class="sidebar-nav">
+          <li><a href="dob-integration.html">NYC DOB Integration</a></li>
+          <li><a href="search.html">Search & Filtering</a></li>
+          <li><a href="rbac.html">Roles & Permissions</a></li>
+          <li><a href="audit-logs.html">Audit Logs</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">API Reference</div>
+        <ul class="sidebar-nav">
+          <li><a href="api-overview.html">API Overview</a></li>
+          <li><a href="api-auth.html">Authentication</a></li>
+          <li><a href="api-endpoints.html">Endpoints</a></li>
+          <li><a href="api-webhooks.html">Webhooks</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Support</div>
+        <ul class="sidebar-nav">
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="troubleshooting.html">Troubleshooting</a></li>
+          <li><a href="mailto:mmamakas@greenwiresolutions.com">Contact Support</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="content">
+      <h1>Welcome to PropGlue</h1>
+      <p class="lead">
+        PropGlue is the all-in-one property management platform built for NYC property managers. 
+        This documentation will help you get the most out of PropGlue.
+      </p>
+
+      <div class="quick-links">
+        <a href="quickstart.html" class="quick-link">
+          <div class="quick-link-icon">🚀</div>
+          <h3>Quick Start</h3>
+          <p>Get up and running in 5 minutes</p>
+        </a>
+
+        <a href="buildings.html" class="quick-link">
+          <div class="quick-link-icon">🏢</div>
+          <h3>Manage Buildings</h3>
+          <p>Add and organize your properties</p>
+        </a>
+
+        <a href="documents.html" class="quick-link">
+          <div class="quick-link-icon">📄</div>
+          <h3>Document Storage</h3>
+          <p>Upload and categorize files</p>
+        </a>
+
+        <a href="dob-integration.html" class="quick-link">
+          <div class="quick-link-icon">🔔</div>
+          <h3>DOB Integration</h3>
+          <p>Auto-import permits & violations</p>
+        </a>
+
+        <a href="api-overview.html" class="quick-link">
+          <div class="quick-link-icon">⚡</div>
+          <h3>API Reference</h3>
+          <p>Integrate PropGlue with your tools</p>
+        </a>
+
+        <a href="faq.html" class="quick-link">
+          <div class="quick-link-icon">❓</div>
+          <h3>FAQ</h3>
+          <p>Common questions answered</p>
+        </a>
+      </div>
+
+      <h2>What is PropGlue?</h2>
+      <p>
+        PropGlue is a comprehensive property management platform designed specifically for NYC property managers. 
+        It consolidates building management, document storage, permit tracking, violation management, contractor oversight, 
+        and equipment maintenance into one easy-to-use system.
+      </p>
+
+      <div class="card">
+        <h4>Key Features</h4>
+        <ul>
+          <li><strong>Building Management:</strong> Track properties, floors, units, and occupancy</li>
+          <li><strong>Document Storage:</strong> Organize permits, leases, COIs, and reports with smart categorization</li>
+          <li><strong>NYC DOB Integration:</strong> Automatically pull permits and violations from Department of Buildings</li>
+          <li><strong>Contractor Management:</strong> Track vendors, verify insurance certificates, and rate performance</li>
+          <li><strong>Equipment Tracking:</strong> Maintain HVAC, elevators, and building systems</li>
+          <li><strong>Secure Vault:</strong> Store sensitive documents with encryption and role-based access</li>
+          <li><strong>Photo Documentation:</strong> Capture conditions, annotate images, and link to projects</li>
+          <li><strong>Capital Projects:</strong> Plan, track, and document renovations and LL improvements</li>
+          <li><strong>Powerful Search:</strong> Find anything instantly across your entire portfolio</li>
+        </ul>
+      </div>
+
+      <h2>Who is PropGlue for?</h2>
+      <p>PropGlue is built for:</p>
+      <ul>
+        <li><strong>Property Managers:</strong> Managing residential or commercial buildings in NYC</li>
+        <li><strong>Building Owners:</strong> Overseeing portfolios of 5-500+ properties</li>
+        <li><strong>Property Management Companies:</strong> Multi-tenant teams with role-based access needs</li>
+        <li><strong>Asset Managers:</strong> Tracking capital projects, budgets, and compliance</li>
+        <li><strong>Operations Teams:</strong> Coordinating maintenance, contractors, and violations</li>
+      </ul>
+
+      <div class="alert alert-info">
+        <strong>📘 New to PropGlue?</strong> Start with the <a href="quickstart.html">Quick Start Guide</a> to create your account and add your first building.
+      </div>
+
+      <h2>System Requirements</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Requirement</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Browser</td>
+            <td>Chrome 90+, Firefox 88+, Safari 14+, Edge 90+</td>
+          </tr>
+          <tr>
+            <td>Internet Connection</td>
+            <td>Broadband (5+ Mbps recommended)</td>
+          </tr>
+          <tr>
+            <td>Screen Resolution</td>
+            <td>1280x720 minimum (1920x1080 recommended)</td>
+          </tr>
+          <tr>
+            <td>Operating System</td>
+            <td>Windows 10+, macOS 10.15+, Linux (modern distros)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Getting Help</h2>
+      <p>If you need assistance:</p>
+      <ul>
+        <li><strong>Email Support:</strong> <a href="mailto:mmamakas@greenwiresolutions.com">mmamakas@greenwiresolutions.com</a></li>
+        <li><strong>Phone:</strong> (516) 269-8930</li>
+        <li><strong>Search this documentation:</strong> Use the search box in the sidebar</li>
+        <li><strong>Check the FAQ:</strong> <a href="faq.html">Frequently Asked Questions</a></li>
+      </ul>
+
+      <div class="alert alert-success">
+        <strong>✅ Ready to get started?</strong> Click <a href="quickstart.html">Quick Start</a> in the sidebar to begin!
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Simple search functionality
+    document.getElementById('search').addEventListener('input', function(e) {
+      const query = e.target.value.toLowerCase();
+      const links = document.querySelectorAll('.sidebar-nav a');
+      
+      links.forEach(link => {
+        const text = link.textContent.toLowerCase();
+        const li = link.parentElement;
+        
+        if (text.includes(query) || query === '') {
+          li.style.display = 'block';
+        } else {
+          li.style.display = 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
